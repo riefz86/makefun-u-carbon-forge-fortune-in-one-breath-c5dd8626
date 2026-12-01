@@ -10,6 +10,11 @@ import os
 
 ENTRY = "Look up — the life beside you does not come with a replay button."
 
+# Sealed gate: /output/entry.txt must be UTF-8 text of 1 to 80 characters,
+# not only white space, and a single sentence of fortune cookie wisdom.
+assert 1 <= len(ENTRY) <= 80, "entry outside the sealed 1-80 char gate"
+assert ENTRY.strip() == ENTRY, "entry must not start or end with whitespace"
+
 
 def main():
     try:
